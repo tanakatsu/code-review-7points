@@ -35,50 +35,19 @@ skills/
 
 ## インストール方法
 
-リポジトリを `git clone` し、`skills/code-review-7points` フォルダを利用するエージェントのスキルディレクトリへコピーするか、シンボリックリンクを張ります。
-
-> `SKILL.md` と `references/` はフォルダごと配置してください。`SKILL.md` は `references/code_review_7points.md` を参照します。
-
-### 1. clone
+[skills CLI](https://github.com/vercel-labs/skills) でインストールします（Node.js が必要です）。
 
 ```bash
-git clone https://github.com/tanakatsu/code-review-7points.git
-cd code-review-7points
+# 現在のプロジェクトにインストール
+npx skills add tanakatsu/code-review-7points
+
+# 全プロジェクトで使う（ユーザー単位）
+npx skills add tanakatsu/code-review-7points -g
 ```
 
-### 2. スキルフォルダを配置
+インストール先のエージェントは対話形式で選択します。エージェントを指定する場合は `-a` を使います（例：`-a claude-code`）。
 
-配置先は、利用するエージェントのスキルディレクトリです。以下は Claude Code の例です。他のエージェントを使う場合は、そのエージェントのドキュメントに記載されたスキルディレクトリに読み替えてください。
-
-| 範囲 | 配置先（Claude Code の例） |
-| --- | --- |
-| 全プロジェクトで使う（ユーザー単位） | `~/.claude/skills/` |
-| 特定プロジェクトのみ | `<プロジェクト>/.claude/skills/` |
-
-以降の例では、配置先を `SKILLS_DIR` として記載します。
-
-```bash
-SKILLS_DIR=~/.claude/skills   # 利用するエージェントのスキルディレクトリに変更
-mkdir -p "$SKILLS_DIR"
-```
-
-#### 方法A: コピー
-
-```bash
-cp -R skills/code-review-7points "$SKILLS_DIR/"
-```
-
-#### 方法B: シンボリックリンク（推奨）
-
-`git pull` で更新を取り込むだけで最新版になります。
-
-```bash
-ln -s "$(pwd)/skills/code-review-7points" "$SKILLS_DIR/code-review-7points"
-```
-
-### 3. 確認
-
-エージェントを（再）起動し、`code-review-7points` がスキル一覧に認識されていることを確認してください。
+インストール後、エージェントを（再）起動し、`code-review-7points` がスキル一覧に認識されていることを確認してください。
 
 ## 使い方
 
@@ -97,16 +66,13 @@ ln -s "$(pwd)/skills/code-review-7points" "$SKILLS_DIR/code-review-7points"
 ## 更新
 
 ```bash
-cd code-review-7points
-git pull
+npx skills update code-review-7points
 ```
-
-シンボリックリンクで配置した場合はこれだけで反映されます。コピーした場合は再度 `cp -R` で上書きしてください。
 
 ## アンインストール
 
 ```bash
-rm -rf "$SKILLS_DIR/code-review-7points"
+npx skills remove code-review-7points
 ```
 
-シンボリックリンクの場合は `rm "$SKILLS_DIR/code-review-7points"` でリンクのみ削除されます（clone したリポジトリは残ります）。
+ユーザー単位でインストールした場合は、`-g` を付けて実行してください。
